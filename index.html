@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <title>Čas a roční období</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      font-size: 2em;
+      text-align: center;
+      margin-top: 20%;
+      transition: background-color 0.3s;
+    }
+    .blink {
+      background-color: red;
+    }
+  </style>
+</head>
+<body>
+  <div id="display"></div>
+
+  <script>
+    const seasons = ["Jaro", "Léto", "Podzim", "Zima"];
+    let seasonIndex = 0;
+
+    function updateClock() {
+      const now = new Date();
+      const h = String(now.getHours()).padStart(2, "0");
+      const m = String(now.getMinutes()).padStart(2, "0");
+      const s = String(now.getSeconds()).padStart(2, "0");
+
+      const totalSeconds = now.getMinutes() * 60 + now.getSeconds();
+      const nextChange = 300 - (totalSeconds % 300); // každých 5 minut (300s)
+
+      if (nextChange === 300) {
+        seasonIndex = (seasonIndex + 1) % seasons.length;
+        document.body.classList.add("blink");
+        setTimeout(() => document.body.classList.remove("blink"), 1000);
+      }
+
+      document.getElementById("display").innerText =
+        `${h}:${m}:${s} – ${seasons[seasonIndex]} (změna za ${Math.floor(nextChange/60)}m ${nextChange%60}s)`;
+    }
+
+    setInterval(updateClock, 1000);
+    updateClock();
+  </script>
+</body>
+</html>
